@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "413029528216",
+    "project_id": "top-vpn-gen-v1",
+    "storage_bucket": "top-vpn-gen-v1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:413029528216:android:921728d5e3487ec5ee96ed",
+        "android_client_info": {
+          "package_name": "com.alinaj.topvpnv1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATCoaXYMoo50WFmLfRmrOpv5imwYjn-U0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

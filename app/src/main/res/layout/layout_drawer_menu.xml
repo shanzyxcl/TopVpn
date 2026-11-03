@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawer_menu"
+    android:layout_width="300dp"
+    android:layout_height="match_parent"
+    android:layout_gravity="start"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_nav_drawer_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="60dp"
+            >
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_home">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/anim2"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_home"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_update"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_update">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/config"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_update"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_privacy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_privacy">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/security"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_privacy"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_tweaks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_tweaks">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/twicks"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_tweaks"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_logs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_logs">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/anim1"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_logs"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_clear_data"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_clear_data">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/clear"
+                        app:lottie_rawRes="@raw/lclear"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_clear_data"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_support"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_support">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/lwhatsapp"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_support"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_logout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_logout">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/logout"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_logout"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_check_update"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_check_update">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/update"
+                        android:scaleX="2.6"
+                        android:scaleY="2.6"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_check_update"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="3dp"
+                app:cardBackgroundColor="#F6F4F4"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:id="@+id/nav_exit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:background="@drawable/drawer_card_background"
+                    android:clickable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="@string/nav_exit">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/nav_support"
+                        app:lottie_rawRes="@raw/exit"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_repeatMode="restart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_exit"
+                        android:textColor="@color/jx_accountText"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/sans_serif_bld_flf" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

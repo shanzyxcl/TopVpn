@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/spinner_green_border"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_header_rounded"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="15dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Network"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <RadioGroup
+                android:id="@+id/networks_tweak_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="All Tweaks"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="Mobily"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="Zain"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="STC"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="UAE"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="Qatar"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="Oman"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="KSA"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/networkdialogRadioButton9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/radio_button_tweak_bg_selector"
+                    android:button="@null"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="BD"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+            </RadioGroup>
+
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/network_list_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="14dp"
+        android:maxHeight="400dp"
+        android:padding="10dp" />
+
+</LinearLayout>
+
