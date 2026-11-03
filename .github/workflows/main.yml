@@ -1,0 +1,269 @@
+name: Build Release APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        required: false
+        type: string
+
+jobs:
+  # ─────────────────────────────────────────
+  # Job 1: Build Release APK(s)
+  # ─────────────────────────────────────────
+  build-apk:
+    name: Build Release APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Set Gradle JVM args
+        run: echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=512m" >> gradle.properties
+
+      - name: Clean Project
+        run: ./gradlew clean
+
+      - name: Build APK
+        run: ./gradlew assembleRelease
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/*.apk
+
+  # ─────────────────────────────────────────
+  # Job 2: Build Release AAB
+  # ─────────────────────────────────────────
+  build-aab:
+    name: Build Release AAB
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Set Gradle JVM args
+        run: echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=512m" >> gradle.properties
+
+      - name: Clean Project
+        run: ./gradlew clean
+
+      - name: Build AAB
+        run: ./gradlew bundleRelease
+
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          path: app/build/outputs/bundle/release/*.aab
+
+  # ─────────────────────────────────────────
+  # Job 3: Convert AAB → .apks / .xapk
+  # ─────────────────────────────────────────
+  convert-apks:
+    name: Convert AAB to APKS & XAPK
+    runs-on: ubuntu-latest
+    needs: build-aab
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Download AAB Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-aab
+          path: dist/aab
+
+      - name: Get Version Name
+        id: version
+        run: |
+          VERSION=$(grep 'versionName' app/build.gradle | head -1 | sed "s/.*versionName ['\"]\\([^'\"]*\\)['\"].*/\\1/")
+          if [ -z "$VERSION" ]; then
+            echo "ERROR: Could not extract versionName from build.gradle" >&2
+            exit 1
+          fi
+          echo "name=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Download bundletool
+        run: |
+          BUNDLETOOL_VERSION="1.17.2"
+          wget -q "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar" \
+            -O bundletool.jar
+
+      - name: Decode Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 --decode > release.keystore
+          # Verifikasi file berhasil dibuat
+          if [ ! -s release.keystore ]; then
+            echo "ERROR: Keystore decode failed or file is empty" >&2
+            exit 1
+          fi
+          echo "Keystore decoded successfully ($(wc -c < release.keystore) bytes)"
+
+      - name: Build .apks from AAB
+        run: |
+          AAB_FILE=$(ls dist/aab/*.aab | head -1)
+          mkdir -p dist/apks
+
+          # KEY_ALIAS dan password diambil dari secrets
+          # (nilai hardcoded di build.gradle tidak digunakan di sini)
+          java -jar bundletool.jar build-apks \
+            --bundle="$AAB_FILE" \
+            --output="dist/apks/NxVPN-v${{ steps.version.outputs.name }}.apks" \
+            --ks=release.keystore \
+            --ks-key-alias="${{ secrets.KEY_ALIAS }}" \
+            --ks-pass="pass:${{ secrets.STORE_PASSWORD }}" \
+            --key-pass="pass:${{ secrets.KEY_PASSWORD }}" \
+            --mode=universal
+
+      - name: Rename .apks to .xapk
+        run: |
+          for f in dist/apks/*.apks; do
+            cp "$f" "${f%.apks}.xapk"
+          done
+
+      - name: Upload APKS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apks
+          path: dist/apks/*.apks
+
+      - name: Upload XAPK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-xapk
+          path: dist/apks/*.xapk
+
+  # ─────────────────────────────────────────
+  # Job 4: Release & Notif Telegram
+  # ─────────────────────────────────────────
+  release:
+    name: Upload to GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-apk, build-aab, convert-apks]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get Version Name
+        id: version
+        run: |
+          VERSION=$(grep 'versionName' app/build.gradle | head -1 | sed "s/.*versionName ['\"]\\([^'\"]*\\)['\"].*/\\1/")
+          if [ -z "$VERSION" ]; then
+            echo "ERROR: Could not extract versionName from build.gradle" >&2
+            exit 1
+          fi
+          echo "name=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Download APK Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+          path: dist/apk
+
+      - name: Download AAB Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-aab
+          path: dist/aab
+
+      - name: Download APKS Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-apks
+          path: dist/apks
+
+      - name: Download XAPK Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-xapk
+          path: dist/xapk
+
+      - name: Send APK to Telegram
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          message: |
+            🚀 Build Release Berhasil!
+            📦 Versi: v${{ steps.version.outputs.name }}
+            🔖 Commit: ${{ github.sha }}
+          document: dist/apk/*.apk
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          name: v${{ steps.version.outputs.name }}
+          body: |
+            ## v${{ steps.version.outputs.name }}
+            🔖 Commit: `${{ github.sha }}`
+            📋 ${{ github.event.head_commit.message }}
+
+            ### 📦 Download
+            | File | Keterangan |
+            |------|------------|
+            | `.apk` | Install langsung di Android |
+            | `.aab` | Android App Bundle (Google Play) |
+            | `.apks` | Split APK set (via bundletool) |
+            | `.xapk` | XAPK installer (APKPure, dll) |
+          files: |
+            dist/apk/*.apk
+            dist/aab/*.aab
+            dist/apks/*.apks
+            dist/xapk/*.xapk
+          draft: false
+          prerelease: false
