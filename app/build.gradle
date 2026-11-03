@@ -36,7 +36,8 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+			shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
@@ -62,8 +63,24 @@ android {
     }
 
     packagingOptions {
-        jniLibs {
-            useLegacyPackaging = true
+        resources {
+            excludes += [
+                'META-INF/*.kotlin_module',
+                'META-INF/DEPENDENCIES',
+                'META-INF/LICENSE',
+                'META-INF/LICENSE.txt',
+                'META-INF/NOTICE',
+                'META-INF/NOTICE.txt',
+                '**/*.kotlin_builtins',
+                '**/*.kotlin_metadata',
+            ]
+        }
+		jniLibs {
+			useLegacyPackaging = true
+            excludes += [
+                '**/x86/**',
+                '**/x86_64/**'
+            ]
         }
     }
 
